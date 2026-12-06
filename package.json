@@ -1,0 +1,16 @@
+{
+  "name": "nexusgrid-enterprise-tracker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Distributed Multi-Team Agile Dependency & Risk Tracker",
+  "scripts": {
+    "dev": "concurrently -n API,WEB -c blue,magenta \"npm run dev:server\" \"npm run dev:client\"",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "build": "npm --prefix server run build && npm --prefix client run build",
+    "test": "npm --prefix server test && npm --prefix client test"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
