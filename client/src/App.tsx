@@ -1,8 +1,14 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from 'react';
+import gsap from 'gsap';
 import {
   Activity,
   BarChart3,
-  ChevronRight,
   GitBranch,
   History,
   Kanban,
@@ -24,27 +30,42 @@ import { DependencyGraph } from './components/DependencyGraph';
 import { RoamRiskRegister } from './components/RoamRiskRegister';
 import { ExecutiveTelemetry } from './components/ExecutiveTelemetry';
 import { AuditFeedDrawer } from './components/AuditFeedDrawer';
+import { HeroStage } from './components/HeroStage';
+import {
+  animatePanelEnter,
+  moveTabIndicator,
+  prefersReducedMotion,
+} from './motion/gsapPrimitives';
 
 type TabKey = 'board' | 'graph' | 'risks' | 'telemetry';
 
-const ROLE_PRESETS: Record<UserRole, { label: string; actorName: string; hint: string }> = {
+const TAB_ORDER: TabKey[] = ['board', 'graph', 'risks', 'telemetry'];
+
+const ROLE_PRESETS: Record<
+  UserRole,
+  { label: string; shortLabel: string; actorName: string; hint: string }
+> = {
   RTE: {
     label: 'Release Train Engineer',
+    shortLabel: 'RTE',
     actorName: 'Elena Vance',
     hint: 'PI orchestration, dependency escalation & critical path governance',
   },
   ENG_MANAGER: {
     label: 'Engineering Manager',
+    shortLabel: 'ENG MGR',
     actorName: 'Marcus Chen',
     hint: 'Cross-timezone capacity balancing, team load & risk ownership',
   },
   TECH_LEAD: {
     label: 'Tech Lead',
+    shortLabel: 'TECH LEAD',
     actorName: 'Priya Nair',
     hint: 'API contracts, blocker resolution & blast-radius triage',
   },
   EXECUTIVE: {
     label: 'VP / Executive',
+    shortLabel: 'EXEC',
     actorName: 'Devon Brooks',
     hint: 'Portfolio health index, SLA compliance & bottleneck telemetry',
   },
@@ -62,13 +83,41 @@ export function App() {
   const [toast, setToast] = useState<string | null>(null);
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
     const saved = localStorage.getItem('nexusgrid-theme');
-    return saved === 'dark' ? 'dark' : 'light';
+    if (saved === 'light' || saved === 'dark') return saved;
+    return 'dark';
   });
+  const [heroOpen, setHeroOpen] = useState<boolean>(() => {
+    const saved = localStorage.getItem('nexusgrid-hero-open');
+    return saved !== 'false';
+  });
+
+  const workspaceRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    localStorage.setItem('nexusgrid-hero-open', String(heroOpen));
+  }, [heroOpen]);
+
+  const scrollToWorkspace = useCallback(() => {
+    workspaceRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, []);
 
   const [selectedGraphItemId, setSelectedGraphItemId] = useState<string | null>(
     null
   );
   const [blastRadius, setBlastRadius] = useState<BlastRadiusResult | null>(null);
+
+  const tabListRef = useRef<HTMLDivElement>(null);
+  const indicatorRef = useRef<HTMLSpanElement>(null);
+  const tabButtonRefs = useRef<Record<TabKey, HTMLButtonElement | null>>({
+    board: null,
+    graph: null,
+    risks: null,
+    telemetry: null,
+  });
+  const panelRef = useRef<HTMLDivElement>(null);
+  const prevTabRef = useRef<TabKey>('board');
+  const toastRef = useRef<HTMLDivElement>(null);
+  const toastBarRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', theme === 'dark');
@@ -84,7 +133,7 @@ export function App() {
     setToast(msg);
     setTimeout(() => {
       setToast((curr) => (curr === msg ? null : curr));
-    }, 3500);
+    }, 3800);
   }, []);
 
   const refreshData = useCallback(async () => {
@@ -103,11 +152,18 @@ export function App() {
     refreshData();
   }, [refreshData]);
 
+  const sseSyncTimerRef = useRef<number | null>(null);
+
   useEffect(() => {
     const es = new EventSource('/api/events');
     es.addEventListener('connected', () => setSseConnected(true));
     es.addEventListener('sync', () => {
-      refreshData();
+      if (sseSyncTimerRef.current) {
+        window.clearTimeout(sseSyncTimerRef.current);
+      }
+      sseSyncTimerRef.current = window.setTimeout(() => {
+        refreshData();
+      }, 180);
     });
     es.addEventListener('audit', (evt) => {
       try {
@@ -119,6 +175,9 @@ export function App() {
     });
     es.onerror = () => setSseConnected(false);
     return () => {
+      if (sseSyncTimerRef.current) {
+        window.clearTimeout(sseSyncTimerRef.current);
+      }
       es.close();
     };
   }, [refreshData, showToast]);
@@ -134,12 +193,79 @@ export function App() {
       .catch(() => setBlastRadius(null));
   }, [selectedGraphItemId, data?.dependencies]);
 
+  // Sliding GSAP tab indicator
+  useLayoutEffect(() => {
+    const indicator = indicatorRef.current;
+    const activeBtn = tabButtonRefs.current[activeTab];
+    if (!indicator || !activeBtn) return;
+
+    const isInitial = prevTabRef.current === activeTab;
+    const tl = moveTabIndicator(indicator, activeBtn, isInitial);
+
+    const onResize = () => {
+      if (tabButtonRefs.current[activeTab] && indicatorRef.current) {
+        moveTabIndicator(indicatorRef.current, tabButtonRefs.current[activeTab]!, true);
+      }
+    };
+    window.addEventListener('resize', onResize);
+    return () => {
+      window.removeEventListener('resize', onResize);
+      tl.kill();
+    };
+  }, [activeTab, loading]);
+
+  // Directional GSAP panel swap on tab switch
+  useLayoutEffect(() => {
+    const panel = panelRef.current;
+    if (!panel) return;
+    const prevIdx = TAB_ORDER.indexOf(prevTabRef.current);
+    const nextIdx = TAB_ORDER.indexOf(activeTab);
+    const dir: 1 | -1 | 0 =
+      prevTabRef.current === activeTab ? 0 : nextIdx > prevIdx ? 1 : -1;
+    prevTabRef.current = activeTab;
+    const tween = animatePanelEnter(panel, dir);
+    return () => {
+      tween?.kill();
+    };
+  }, [activeTab]);
+
+  // Live toast entrance + progress bar countdown
+  useLayoutEffect(() => {
+    if (!toast || !toastRef.current || prefersReducedMotion()) return;
+    const tl = gsap.timeline();
+    tl.fromTo(
+      toastRef.current,
+      { opacity: 0, y: 20, scale: 0.95 },
+      {
+        opacity: 1,
+        y: 0,
+        scale: 1,
+        duration: 0.34,
+        ease: 'back.out(1.4)',
+        clearProps: 'transform,opacity',
+      }
+    );
+    if (toastBarRef.current) {
+      tl.fromTo(
+        toastBarRef.current,
+        { scaleX: 1, transformOrigin: '0% 50%' },
+        { scaleX: 0, duration: 3.7, ease: 'none' },
+        0
+      );
+    }
+    return () => {
+      tl.kill();
+    };
+  }, [toast]);
+
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#F6F7F9] text-zinc-700 dark:bg-[#111215] dark:text-zinc-300">
-        <div className="flex items-center gap-3 text-sm font-medium">
-          <Activity className="h-5 w-5 animate-spin text-orange-600" />
-          Loading NexusGrid Workspace...
+      <div className="flex min-h-screen items-center justify-center bg-[var(--ng-ground)] text-[var(--ng-ink)]">
+        <div className="flex items-center gap-3 rounded-[6px] border border-[var(--ng-hairline)] bg-[var(--ng-surface)] px-5 py-3.5 text-sm font-medium">
+          <Activity className="h-4 w-4 animate-spin text-[var(--ng-accent)]" />
+          <span className="font-mono-tabular text-xs uppercase tracking-wider">
+            Initializing NexusGrid PI-2026-Q4...
+          </span>
         </div>
       </div>
     );
@@ -147,16 +273,21 @@ export function App() {
 
   if (error || !data) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-[#F6F7F9] p-6 text-center dark:bg-[#111215]">
-        <p className="text-sm font-medium text-rose-600 dark:text-rose-400">
-          {error ?? 'Workspace unavailable'}
-        </p>
-        <button
-          onClick={refreshData}
-          className="mt-3 rounded-md bg-orange-600 px-4 py-2 text-xs font-semibold text-white hover:bg-orange-700"
-        >
-          Retry
-        </button>
+      <div className="flex min-h-screen flex-col items-center justify-center bg-[var(--ng-ground)] p-6 text-center">
+        <div className="max-w-md rounded-[6px] border border-[var(--ng-hairline-strong)] bg-[var(--ng-surface)] p-6">
+          <p className="text-sm font-semibold text-[var(--ng-critical)]">
+            {error ?? 'Workspace unavailable'}
+          </p>
+          <p className="mt-1.5 text-xs text-[var(--ng-ink-muted)]">
+            Verify the API server is running on port 4000 and retry.
+          </p>
+          <button
+            onClick={refreshData}
+            className="mt-4 rounded-[4px] bg-[#0B0D10] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1C2127] dark:bg-[#FFD400] dark:text-[#0B0D10] dark:hover:bg-[#F5C400] cursor-pointer transition"
+          >
+            Retry Connection
+          </button>
+        </div>
       </div>
     );
   }
@@ -165,86 +296,100 @@ export function App() {
     {
       id: 'board' as const,
       label: 'Program Board',
+      shortLabel: 'Board',
       icon: Kanban,
-      badge: data.telemetry.blockedCount > 0 ? `${data.telemetry.blockedCount} blocked` : null,
-      badgeTone: 'bg-rose-100 text-rose-700 dark:bg-rose-500/20 dark:text-rose-300',
+      badge: data.telemetry.blockedCount > 0 ? `${data.telemetry.blockedCount}` : null,
+      badgeAlert: data.telemetry.blockedCount > 0,
     },
     {
       id: 'graph' as const,
       label: 'Dependency Graph',
+      shortLabel: 'Graph',
       icon: GitBranch,
-      badge: data.telemetry.breachedSlaCount > 0 ? `${data.telemetry.breachedSlaCount} SLA` : null,
-      badgeTone: 'bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300',
+      badge:
+        data.telemetry.breachedSlaCount > 0
+          ? `${data.telemetry.breachedSlaCount}`
+          : null,
+      badgeAlert: data.telemetry.breachedSlaCount > 0,
     },
     {
       id: 'risks' as const,
       label: 'ROAM Risks',
+      shortLabel: 'ROAM',
       icon: ShieldAlert,
-      badge: data.telemetry.highRiskCount > 0 ? `${data.telemetry.highRiskCount} high` : null,
-      badgeTone: 'bg-orange-100 text-orange-800 dark:bg-orange-500/20 dark:text-orange-300',
+      badge: data.telemetry.highRiskCount > 0 ? `${data.telemetry.highRiskCount}` : null,
+      badgeAlert: false,
     },
     {
       id: 'telemetry' as const,
-      label: 'Executive Telemetry',
+      label: 'Telemetry',
+      shortLabel: 'Health',
       icon: BarChart3,
       badge: `${data.telemetry.healthScore}%`,
-      badgeTone: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300',
+      badgeAlert: false,
     },
   ];
 
-  const activeLabel = navItems.find((n) => n.id === activeTab)?.label ?? 'Program Board';
-
   return (
-    <div className="min-h-screen bg-[#F6F7F9] text-zinc-900 dark:bg-[#111215] dark:text-zinc-100 flex">
-      {/* Left Enterprise Workspace Sidebar */}
-      <aside className="hidden lg:flex w-64 shrink-0 flex-col border-r border-zinc-200 bg-white dark:border-zinc-800 dark:bg-[#16181D]">
-        {/* Brand */}
-        <div className="flex items-center gap-2.5 border-b border-zinc-200 px-4 py-3.5 dark:border-zinc-800">
-          <div className="flex h-8 w-8 items-center justify-center rounded-md bg-orange-600 text-white font-bold text-sm shadow-xs">
-            NG
-          </div>
-          <div className="min-w-0">
-            <div className="flex items-center gap-1.5">
-              <span className="text-sm font-bold tracking-tight text-zinc-900 dark:text-white">
-                NexusGrid
-              </span>
-              <span className="rounded bg-zinc-100 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
-                Q4
-              </span>
+    <div className="min-h-screen text-[var(--ng-ink)] flex flex-col">
+      {/* Committed Nocturnal Command Bar */}
+      <header className="sticky top-0 z-30 border-b border-[var(--ng-header-border)] bg-[var(--ng-header)] text-[#F3F4F6]">
+        <div className="mx-auto flex max-w-[1560px] flex-wrap xl:flex-nowrap items-center justify-between gap-2 px-4 py-2 sm:px-6">
+          {/* Brand + Primary Tabs */}
+          <div className="flex items-center gap-2 min-w-0">
+            <div className="flex items-center gap-2 shrink-0">
+              <div className="flex h-7 w-7 items-center justify-center rounded-[4px] bg-[#FFD400] font-mono-tabular text-xs font-bold text-[#090B10]">
+                NG
+              </div>
+              <div className="flex items-baseline gap-1.5">
+                <span className="text-sm font-bold tracking-tight text-white">
+                  NexusGrid
+                </span>
+                <span className="hidden 2xl:inline font-mono-tabular text-[10px] uppercase tracking-wider text-[#8892A4]">
+                  PI-2026-Q4
+                </span>
+              </div>
             </div>
-            <div className="text-[11px] text-zinc-500 truncate">
-              Agile Dependency Tracker
-            </div>
-          </div>
-        </div>
 
-        {/* Navigation */}
-        <div className="flex-1 overflow-y-auto px-3 py-4 space-y-6">
-          <div>
-            <div className="px-2 mb-2 text-[10px] font-bold uppercase tracking-wider text-zinc-400">
-              Workspace Views
-            </div>
-            <nav className="space-y-1">
+            {/* Primary Tabs with GSAP Sliding Indicator */}
+            <nav
+              ref={tabListRef}
+              role="tablist"
+              aria-label="Workspace Views"
+              className="relative hidden lg:flex items-center gap-0.5 pl-2 shrink-0"
+            >
+              <span
+                ref={indicatorRef}
+                aria-hidden="true"
+                className="pointer-events-none absolute bottom-0 left-0 h-[2px] rounded-full bg-[#FFD400] opacity-0"
+              />
               {navItems.map((item) => {
                 const Icon = item.icon;
                 const active = activeTab === item.id;
                 return (
                   <button
                     key={item.id}
+                    ref={(el) => {
+                      tabButtonRefs.current[item.id] = el;
+                    }}
+                    role="tab"
+                    aria-selected={active}
                     onClick={() => setActiveTab(item.id)}
-                    className={`w-full flex items-center justify-between rounded-md px-2.5 py-2 text-xs font-semibold transition cursor-pointer ${
+                    className={`relative flex items-center gap-1.5 whitespace-nowrap rounded-[4px] px-2.5 py-2 text-xs font-semibold transition-colors cursor-pointer ${
                       active
-                        ? 'bg-orange-50 text-orange-700 border-l-2 border-orange-600 dark:bg-orange-500/10 dark:text-orange-400'
-                        : 'text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800/60 dark:hover:text-zinc-100'
+                        ? 'text-white'
+                        : 'text-[#8892A4] hover:text-white hover:bg-white/[0.06]'
                     }`}
                   >
-                    <span className="flex items-center gap-2">
-                      <Icon className="h-4 w-4 shrink-0" />
-                      {item.label}
-                    </span>
+                    <Icon className="h-3.5 w-3.5 shrink-0" />
+                    <span>{item.label}</span>
                     {item.badge && (
                       <span
-                        className={`rounded px-1.5 py-0.5 text-[10px] font-bold ${item.badgeTone}`}
+                        className={`rounded-[3px] px-1.5 py-0.5 font-mono-tabular text-[10px] font-bold leading-none ${
+                          item.badgeAlert
+                            ? 'bg-[#FFD400] text-[#090B10]'
+                            : 'bg-white/10 text-[#D1D5DB]'
+                        }`}
                       >
                         {item.badge}
                       </span>
@@ -255,185 +400,239 @@ export function App() {
             </nav>
           </div>
 
-          {/* Filters & Role */}
-          <div className="space-y-3 border-t border-zinc-200 pt-4 dark:border-zinc-800">
-            <div className="px-2 text-[10px] font-bold uppercase tracking-wider text-zinc-400">
-              Active Perspective
-            </div>
-            <div className="px-1 space-y-2">
-              <label className="block text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
-                Role
-              </label>
-              <div className="flex items-center gap-1.5 rounded-md border border-zinc-200 bg-zinc-50 px-2.5 py-1.5 dark:border-zinc-700 dark:bg-zinc-900">
-                <UserCheck className="h-3.5 w-3.5 text-orange-600 shrink-0" />
-                <select
-                  value={role}
-                  onChange={(e) => {
-                    const next = e.target.value as UserRole;
-                    setRole(next);
-                    if (next === 'EXECUTIVE') setActiveTab('telemetry');
-                  }}
-                  className="w-full bg-transparent text-xs font-medium text-zinc-800 dark:text-zinc-200 outline-none cursor-pointer"
-                >
-                  {Object.entries(ROLE_PRESETS).map(([k, v]) => (
-                    <option key={k} value={k} className="bg-white dark:bg-zinc-900">
-                      {v.label}
-                    </option>
-                  ))}
-                </select>
-              </div>
-              <p className="text-[10px] text-zinc-500 leading-relaxed">
-                Signed in as <strong className="text-zinc-700 dark:text-zinc-300">{ROLE_PRESETS[role].actorName}</strong>
-              </p>
-            </div>
+          {/* Right Controls: Live Sync, Role, Team Filter, Theme, Audit, Reset */}
+          <div className="flex items-center gap-1.5 shrink-0">
+            {/* SSE Sync Beacon */}
+            <span
+              className={`hidden sm:inline-flex items-center gap-1.5 rounded-[4px] border px-2 py-1 font-mono-tabular text-[10px] font-semibold uppercase tracking-wider ${
+                sseConnected
+                  ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300'
+                  : 'border-white/10 bg-white/5 text-[#8892A4]'
+              }`}
+              title={
+                sseConnected
+                  ? 'Server-Sent Events connected'
+                  : 'Connecting to live stream'
+              }
+            >
+              <Radio
+                className={`h-2.5 w-2.5 ${sseConnected ? 'live-pulse' : ''}`}
+              />
+              {sseConnected ? 'LIVE' : 'SYNC'}
+            </span>
 
-            <div className="px-1 space-y-1.5">
-              <label className="block text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
-                Team Scope
-              </label>
+            {/* Role Selector */}
+            <label className="hidden sm:flex items-center gap-1.5 rounded-[4px] border border-[#232A3B] bg-[#121620] px-2 py-1 text-xs text-[#E5E7EB] hover:border-[#38BDF8]/50 transition-colors">
+              <UserCheck className="h-3.5 w-3.5 text-[#38BDF8] shrink-0" />
+              <span className="sr-only">Active Role</span>
               <select
-                value={teamFilter}
-                onChange={(e) => setTeamFilter(e.target.value)}
-                className="w-full rounded-md border border-zinc-200 bg-zinc-50 px-2.5 py-1.5 text-xs font-medium text-zinc-800 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 outline-none cursor-pointer"
+                aria-label="Active Role"
+                value={role}
+                onChange={(e) => {
+                  const next = e.target.value as UserRole;
+                  setRole(next);
+                  if (next === 'EXECUTIVE') setActiveTab('telemetry');
+                }}
+                className="bg-transparent text-xs font-medium text-white outline-none cursor-pointer max-w-[155px]"
               >
-                <option value="ALL">All 6 Distributed Teams</option>
-                {data.teams.map((t) => (
-                  <option key={t.id} value={t.id}>
-                    {t.name} ({t.code})
+                {Object.entries(ROLE_PRESETS).map(([k, v]) => (
+                  <option key={k} value={k} className="bg-[#121620] text-white">
+                    {v.shortLabel} · {v.actorName}
                   </option>
                 ))}
               </select>
+            </label>
+
+            {/* Team Scope Filter */}
+            <select
+              aria-label="Team Scope"
+              value={teamFilter}
+              onChange={(e) => setTeamFilter(e.target.value)}
+              className="hidden md:block rounded-[4px] border border-[#232A3B] bg-[#121620] px-2 py-1 text-xs font-medium text-[#E5E7EB] hover:border-[#38BDF8]/50 transition-colors outline-none cursor-pointer max-w-[140px]"
+            >
+              <option value="ALL" className="bg-[#121620] text-white">
+                All 6 Teams
+              </option>
+              {data.teams.map((t) => (
+                <option key={t.id} value={t.id} className="bg-[#121620] text-white">
+                  {t.code} · {t.name}
+                </option>
+              ))}
+            </select>
+
+            {/* Theme Switcher */}
+            <div
+              role="group"
+              aria-label="Theme switcher"
+              className="inline-flex items-center rounded-[4px] border border-[#232A3B] bg-[#121620] p-0.5"
+            >
+              <button
+                type="button"
+                onClick={() => setTheme('light')}
+                aria-label="Light theme"
+                title="Light platinum mode"
+                className={`flex items-center gap-1 rounded-[3px] px-2 py-1 text-[11px] font-semibold transition cursor-pointer ${
+                  theme === 'light'
+                    ? 'bg-[#EDF0F5] text-[#090B10]'
+                    : 'text-[#8892A4] hover:text-white'
+                }`}
+              >
+                <Sun className="h-3 w-3" />
+                <span className="hidden 2xl:inline">Light</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setTheme('dark')}
+                aria-label="Dark theme"
+                title="Dark obsidian mode"
+                className={`flex items-center gap-1 rounded-[3px] px-2 py-1 text-[11px] font-semibold transition cursor-pointer ${
+                  theme === 'dark'
+                    ? 'bg-[#FFD400] text-[#090B10]'
+                    : 'text-[#8892A4] hover:text-white'
+                }`}
+              >
+                <Moon className="h-3 w-3" />
+                <span className="hidden 2xl:inline">Dark</span>
+              </button>
             </div>
-          </div>
-        </div>
 
-        {/* Sidebar Footer: Theme Switcher + Audit + Reset */}
-        <div className="border-t border-zinc-200 p-3 space-y-2.5 dark:border-zinc-800">
-          <div
-            role="group"
-            aria-label="Theme switcher"
-            className="grid grid-cols-2 rounded-md border border-zinc-200 bg-zinc-100 p-0.5 dark:border-zinc-700 dark:bg-zinc-900"
-          >
+            {/* Hero Toggle */}
             <button
               type="button"
-              onClick={() => setTheme('light')}
-              className={`flex items-center justify-center gap-1.5 rounded py-1.5 text-xs font-semibold transition cursor-pointer ${
-                theme === 'light'
-                  ? 'bg-white text-orange-600 shadow-xs'
-                  : 'text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white'
+              onClick={() => setHeroOpen((v) => !v)}
+              title={heroOpen ? 'Hide overview hero' : 'Show overview hero'}
+              className={`hidden sm:inline-flex items-center rounded-[4px] border px-2 py-1 font-mono-tabular text-[10px] font-semibold uppercase tracking-wider transition cursor-pointer ${
+                heroOpen
+                  ? 'border-[#FFD400]/60 bg-[#FFD400]/15 text-[#FFD400]'
+                  : 'border-[#232A3B] bg-[#121620] text-[#8892A4] hover:text-white'
               }`}
             >
-              <Sun className="h-3.5 w-3.5" />
-              Light
+              Hero
             </button>
-            <button
-              type="button"
-              onClick={() => setTheme('dark')}
-              className={`flex items-center justify-center gap-1.5 rounded py-1.5 text-xs font-semibold transition cursor-pointer ${
-                theme === 'dark'
-                  ? 'bg-zinc-800 text-amber-300 shadow-xs'
-                  : 'text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white'
-              }`}
-            >
-              <Moon className="h-3.5 w-3.5" />
-              Dark
-            </button>
-          </div>
 
-          <div className="flex items-center gap-2">
+            {/* Audit Log Button */}
             <button
               onClick={() => setAuditOpen(true)}
-              className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-md border border-zinc-200 bg-white px-2.5 py-1.5 text-xs font-medium text-zinc-700 hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800 cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-[4px] border border-[#232A3B] bg-[#121620] px-2.5 py-1 text-xs font-medium text-[#E5E7EB] hover:border-[#38BDF8]/50 hover:text-white transition cursor-pointer"
             >
-              <History className="h-3.5 w-3.5 text-orange-600" />
-              Audit ({data.auditLogs.length})
+              <History className="h-3.5 w-3.5 text-[#FFD400]" />
+              <span>Audit</span>
+              <span className="font-mono-tabular text-[11px] text-[#8892A4]">
+                {data.auditLogs.length}
+              </span>
             </button>
+
+            {/* Reset Demo Action */}
             <button
               onClick={async () => {
                 const payload = await api.resetDemo(actor);
                 setData(payload);
                 setSelectedGraphItemId(null);
               }}
-              title="Reset demo data"
-              className="inline-flex items-center justify-center rounded-md border border-zinc-200 bg-white p-1.5 text-zinc-500 hover:bg-zinc-50 hover:text-zinc-900 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 cursor-pointer"
+              title="Reset demo dataset"
+              aria-label="Reset demo dataset"
+              className="inline-flex items-center justify-center rounded-[4px] border border-[#2D3548] bg-[#121620] p-1.5 text-[#D1D5DB] hover:border-rose-500/60 hover:text-rose-300 transition cursor-pointer"
             >
               <RotateCcw className="h-3.5 w-3.5" />
             </button>
           </div>
         </div>
-      </aside>
 
-      {/* Main Column */}
-      <div className="flex-1 min-w-0 flex flex-col">
-        {/* Compact Top Breadcrumb & Mobile Controls */}
-        <header className="sticky top-0 z-30 flex flex-wrap items-center justify-between gap-3 border-b border-zinc-200 bg-white/95 px-4 py-2.5 backdrop-blur-md dark:border-zinc-800 dark:bg-[#16181D]/95 sm:px-6">
-          <div className="flex items-center gap-2 text-xs">
-            <span className="font-bold text-zinc-900 dark:text-white lg:hidden">
-              NexusGrid
-            </span>
-            <span className="text-zinc-400 hidden lg:inline">PI-2026-Q4</span>
-            <ChevronRight className="h-3.5 w-3.5 text-zinc-400 hidden lg:inline" />
-            <span className="font-semibold text-zinc-900 dark:text-white">
-              {activeLabel}
-            </span>
-            <span
-              className={`ml-2 inline-flex items-center gap-1 rounded px-2 py-0.5 text-[10px] font-bold ${
-                sseConnected
-                  ? 'bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/30'
-                  : 'bg-zinc-100 text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400'
-              }`}
-            >
-              <Radio className="h-2.5 w-2.5" />
-              {sseConnected ? 'LIVE SYNC' : 'CONNECTING'}
-            </span>
+        {/* Mobile / Tablet Navigation & Filters */}
+        <div className="flex lg:hidden flex-col gap-2 border-t border-[#1C2230] px-3 py-2 sm:px-6">
+          <div className="grid grid-cols-4 sm:flex items-center gap-1">
+            {navItems.map((item) => {
+              const Icon = item.icon;
+              const active = activeTab === item.id;
+              return (
+                <button
+                  key={item.id}
+                  onClick={() => setActiveTab(item.id)}
+                  className={`inline-flex items-center justify-center gap-1 whitespace-nowrap rounded-[4px] px-1.5 sm:px-2.5 py-1.5 text-[11px] sm:text-xs font-semibold transition cursor-pointer ${
+                    active
+                      ? 'bg-[#FFD400] text-[#090B10]'
+                      : 'text-[#8892A4] hover:bg-white/5 hover:text-white'
+                  }`}
+                >
+                  <Icon className="h-3.5 w-3.5 shrink-0 hidden sm:inline" />
+                  <span className="sm:hidden">{item.shortLabel}</span>
+                  <span className="hidden sm:inline">{item.label}</span>
+                  {item.badge && (
+                    <span
+                      className={`rounded-[3px] px-1 py-0.5 font-mono-tabular text-[9px] font-bold leading-none ${
+                        active
+                          ? 'bg-[#090B10]/15 text-[#090B10]'
+                          : item.badgeAlert
+                          ? 'bg-[#FFD400] text-[#090B10]'
+                          : 'bg-white/10 text-[#D1D5DB]'
+                      }`}
+                    >
+                      {item.badge}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
           </div>
-
-          {/* Mobile / Compact Nav + Always-accessible Theme Switch */}
-          <div className="flex items-center gap-2">
-            <div className="flex lg:hidden items-center gap-1">
-              {navItems.map((item) => {
-                const Icon = item.icon;
-                return (
-                  <button
-                    key={item.id}
-                    onClick={() => setActiveTab(item.id)}
-                    className={`rounded-md p-1.5 text-xs ${
-                      activeTab === item.id
-                        ? 'bg-orange-600 text-white'
-                        : 'text-zinc-600 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-zinc-800'
-                    }`}
-                    title={item.label}
-                  >
-                    <Icon className="h-4 w-4" />
-                  </button>
-                );
-              })}
-            </div>
-
-            <button
-              type="button"
-              onClick={() => setTheme((t) => (t === 'light' ? 'dark' : 'light'))}
-              className="lg:hidden inline-flex items-center gap-1 rounded-md border border-zinc-200 bg-white px-2.5 py-1 text-xs font-semibold text-zinc-700 dark:border-zinc-700 dark:bg-zinc-900 dark:text-amber-300"
+          <div className="flex sm:hidden items-center gap-2">
+            <select
+              aria-label="Active Role Mobile"
+              value={role}
+              onChange={(e) => {
+                const next = e.target.value as UserRole;
+                setRole(next);
+                if (next === 'EXECUTIVE') setActiveTab('telemetry');
+              }}
+              className="flex-1 rounded-[4px] border border-[#232A3B] bg-[#121620] px-2 py-1 text-xs text-white outline-none"
             >
-              {theme === 'light' ? (
-                <>
-                  <Moon className="h-3.5 w-3.5" /> Dark
-                </>
-              ) : (
-                <>
-                  <Sun className="h-3.5 w-3.5" /> Light
-                </>
-              )}
-            </button>
-
-            <div className="hidden sm:flex items-center gap-3 text-[11px] text-zinc-500 dark:text-zinc-400">
-              <span>{ROLE_PRESETS[role].hint}</span>
-            </div>
+              {Object.entries(ROLE_PRESETS).map(([k, v]) => (
+                <option key={k} value={k}>
+                  {v.shortLabel} · {v.actorName}
+                </option>
+              ))}
+            </select>
+            <select
+              aria-label="Team Scope Mobile"
+              value={teamFilter}
+              onChange={(e) => setTeamFilter(e.target.value)}
+              className="flex-1 rounded-[4px] border border-[#232A3B] bg-[#121620] px-2 py-1 text-xs text-white outline-none"
+            >
+              <option value="ALL">All Teams</option>
+              {data.teams.map((t) => (
+                <option key={t.id} value={t.id}>
+                  {t.code}
+                </option>
+              ))}
+            </select>
           </div>
-        </header>
+        </div>
+      </header>
 
-        {/* Main Workspace Canvas */}
-        <main className="flex-1 p-4 sm:p-6 max-w-[1440px] w-full mx-auto">
+      {/* Awwwards Opening Hero Stage (shown on Program Board when expanded) */}
+      {heroOpen && activeTab === 'board' && (
+        <HeroStage
+          teams={data.teams}
+          sprints={data.sprints}
+          workItems={data.workItems}
+          dependencies={data.dependencies}
+          telemetry={data.telemetry}
+          graphAnalysis={data.graphAnalysis}
+          onEnterBoard={scrollToWorkspace}
+          onOpenGraph={() => {
+            setActiveTab('graph');
+            setTimeout(scrollToWorkspace, 50);
+          }}
+          onCollapse={() => setHeroOpen(false)}
+        />
+      )}
+
+      {/* Main Workspace Canvas */}
+      <main
+        id="workspace-stage"
+        ref={workspaceRef}
+        className="flex-1 w-full max-w-[1560px] mx-auto px-4 py-6 sm:px-6 lg:px-8"
+      >
+        <div ref={panelRef}>
           {activeTab === 'board' && (
             <ProgramBoard
               teams={data.teams}
@@ -443,7 +642,18 @@ export function App() {
               graphAnalysis={data.graphAnalysis}
               telemetry={data.telemetry}
               selectedTeamFilter={teamFilter}
+              headingAs={heroOpen ? 'h2' : 'h1'}
               onUpdateItem={async (id, patch) => {
+                setData((prev) =>
+                  prev
+                    ? {
+                        ...prev,
+                        workItems: prev.workItems.map((wi) =>
+                          wi.id === id ? { ...wi, ...patch } : wi
+                        ),
+                      }
+                    : prev
+                );
                 await api.updateWorkItem(id, patch, actor);
                 await refreshData();
               }}
@@ -511,8 +721,8 @@ export function App() {
               teams={data.teams}
             />
           )}
-        </main>
-      </div>
+        </div>
+      </main>
 
       {/* Audit Drawer */}
       <AuditFeedDrawer
@@ -521,13 +731,29 @@ export function App() {
         onClose={() => setAuditOpen(false)}
       />
 
-      {/* Live Toast Notification */}
+      {/* Live Gate-Board Toast Notification */}
       {toast && (
-        <div className="fixed bottom-5 right-5 z-50 max-w-sm rounded-lg border border-zinc-200 bg-white px-4 py-3 text-xs text-zinc-800 shadow-xl dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100">
-          <div className="font-bold text-orange-600 dark:text-orange-400">
-            Real-Time Event
+        <div
+          ref={toastRef}
+          role="status"
+          aria-live="polite"
+          className="fixed bottom-5 right-5 z-50 w-80 overflow-hidden rounded-[6px] border border-[var(--ng-hairline-strong)] bg-[#090B10] text-xs text-[#F3F4F6] shadow-2xl dark:border-[#2D3548] dark:bg-[#13161F]"
+        >
+          <div className="px-4 py-3">
+            <div className="flex items-center justify-between gap-2">
+              <span className="inline-block rounded-[3px] bg-[#FFD400] px-1.5 py-0.5 font-mono-tabular text-[10px] font-bold uppercase tracking-wider text-[#090B10]">
+                Gate Event
+              </span>
+              <span className="font-mono-tabular text-[10px] text-[#38BDF8]">
+                SSE LIVE
+              </span>
+            </div>
+            <div className="mt-1.5 leading-relaxed text-[#E5E7EB]">{toast}</div>
           </div>
-          <div className="mt-0.5">{toast}</div>
+          <div
+            ref={toastBarRef}
+            className="h-[2px] w-full bg-[#FFD400]"
+          />
         </div>
       )}
     </div>

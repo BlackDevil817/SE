@@ -1,0 +1,856 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-11T18:42:00Z",
+  "title": "Design System: NexusGrid",
+  "seededFrom": {
+    "world": "vernacular-ephemera-boarding-pass-and-gate-board",
+    "name": "Live Gate Board & Pass",
+    "seed": "e2b0db99c564ab7b"
+  },
+  "extensions": {
+    "colorMeta": {
+      "signal-gate-gold": {
+        "role": "primary",
+        "displayName": "Signal Gate Gold",
+        "canonical": "#ffd400",
+        "tonalRamp": [
+          "oklch(22% 0.045 92)",
+          "oklch(34% 0.085 92)",
+          "oklch(48% 0.125 92)",
+          "oklch(62% 0.155 92)",
+          "oklch(76% 0.175 93)",
+          "oklch(87% 0.18 95)",
+          "oklch(93% 0.10 95)",
+          "oklch(97% 0.035 95)"
+        ]
+      },
+      "signal-gold-hover": {
+        "role": "primary",
+        "displayName": "Signal Gold Hover",
+        "canonical": "#f5c400",
+        "tonalRamp": [
+          "oklch(20% 0.045 90)",
+          "oklch(32% 0.085 90)",
+          "oklch(46% 0.125 90)",
+          "oklch(60% 0.15 90)",
+          "oklch(74% 0.165 90)",
+          "oklch(83% 0.17 90)",
+          "oklch(91% 0.095 92)",
+          "oklch(96% 0.03 92)"
+        ]
+      },
+      "electric-sky": {
+        "role": "secondary",
+        "displayName": "Electric Sky",
+        "canonical": "#38bdf8",
+        "tonalRamp": [
+          "oklch(21% 0.055 232)",
+          "oklch(34% 0.095 232)",
+          "oklch(47% 0.125 232)",
+          "oklch(60% 0.145 232)",
+          "oklch(73% 0.145 230)",
+          "oklch(81% 0.12 228)",
+          "oklch(91% 0.055 226)",
+          "oklch(96% 0.02 225)"
+        ]
+      },
+      "cobalt-blue": {
+        "role": "secondary",
+        "displayName": "Cobalt Blue",
+        "canonical": "#1d4ed8",
+        "tonalRamp": [
+          "oklch(20% 0.075 262)",
+          "oklch(31% 0.12 262)",
+          "oklch(42% 0.16 262)",
+          "oklch(49% 0.21 262)",
+          "oklch(62% 0.17 260)",
+          "oklch(76% 0.11 258)",
+          "oklch(89% 0.045 256)",
+          "oklch(96% 0.015 255)"
+        ]
+      },
+      "dark-ground-obsidian": {
+        "role": "neutral",
+        "displayName": "Charcoal Obsidian Ground",
+        "canonical": "#0b0d10",
+        "tonalRamp": [
+          "oklch(15% 0.008 260)",
+          "oklch(23% 0.01 260)",
+          "oklch(35% 0.012 260)",
+          "oklch(48% 0.012 260)",
+          "oklch(62% 0.01 260)",
+          "oklch(76% 0.008 260)",
+          "oklch(89% 0.005 260)",
+          "oklch(96% 0.002 260)"
+        ]
+      },
+      "dark-surface-panel": {
+        "role": "neutral",
+        "displayName": "Obsidian Panel Surface",
+        "canonical": "#13161c",
+        "tonalRamp": [
+          "oklch(19% 0.011 262)",
+          "oklch(27% 0.013 262)",
+          "oklch(39% 0.014 262)",
+          "oklch(52% 0.014 262)",
+          "oklch(65% 0.012 262)",
+          "oklch(78% 0.008 262)",
+          "oklch(90% 0.004 262)",
+          "oklch(96% 0.002 262)"
+        ]
+      },
+      "dark-surface-sub": {
+        "role": "neutral",
+        "displayName": "Obsidian Recessed Sub-Surface",
+        "canonical": "#181c24",
+        "tonalRamp": [
+          "oklch(22% 0.014 262)",
+          "oklch(30% 0.016 262)",
+          "oklch(42% 0.016 262)",
+          "oklch(54% 0.015 262)",
+          "oklch(67% 0.013 262)",
+          "oklch(80% 0.009 262)",
+          "oklch(90% 0.005 262)",
+          "oklch(96% 0.002 262)"
+        ]
+      },
+      "dark-surface-hover": {
+        "role": "neutral",
+        "displayName": "Obsidian Hover Surface",
+        "canonical": "#1e232e",
+        "tonalRamp": [
+          "oklch(25% 0.016 262)",
+          "oklch(33% 0.018 262)",
+          "oklch(45% 0.018 262)",
+          "oklch(57% 0.016 262)",
+          "oklch(69% 0.013 262)",
+          "oklch(81% 0.009 262)",
+          "oklch(91% 0.005 262)",
+          "oklch(96% 0.002 262)"
+        ]
+      },
+      "dark-header-void": {
+        "role": "neutral",
+        "displayName": "Deep Void Header",
+        "canonical": "#07090b",
+        "tonalRamp": [
+          "oklch(12% 0.006 260)",
+          "oklch(21% 0.008 260)",
+          "oklch(33% 0.01 260)",
+          "oklch(47% 0.01 260)",
+          "oklch(61% 0.009 260)",
+          "oklch(76% 0.007 260)",
+          "oklch(89% 0.004 260)",
+          "oklch(96% 0.002 260)"
+        ]
+      },
+      "dark-header-seam": {
+        "role": "neutral",
+        "displayName": "Dark Header Seam",
+        "canonical": "#1e232d",
+        "tonalRamp": [
+          "oklch(25% 0.015 262)",
+          "oklch(33% 0.017 262)",
+          "oklch(45% 0.017 262)",
+          "oklch(57% 0.015 262)",
+          "oklch(69% 0.012 262)",
+          "oklch(81% 0.008 262)",
+          "oklch(91% 0.004 262)",
+          "oklch(96% 0.002 262)"
+        ]
+      },
+      "dark-ink-chalk": {
+        "role": "neutral",
+        "displayName": "Chalk Platinum Ink",
+        "canonical": "#f4f6fb",
+        "tonalRamp": [
+          "oklch(18% 0.008 264)",
+          "oklch(30% 0.008 264)",
+          "oklch(45% 0.008 264)",
+          "oklch(60% 0.008 264)",
+          "oklch(74% 0.007 264)",
+          "oklch(86% 0.006 264)",
+          "oklch(96% 0.005 264)",
+          "oklch(99% 0.002 264)"
+        ]
+      },
+      "dark-ink-muted": {
+        "role": "neutral",
+        "displayName": "Cool Slate Muted Ink",
+        "canonical": "#9aa4b5",
+        "tonalRamp": [
+          "oklch(18% 0.012 260)",
+          "oklch(30% 0.014 260)",
+          "oklch(45% 0.016 260)",
+          "oklch(59% 0.016 260)",
+          "oklch(71% 0.015 260)",
+          "oklch(82% 0.011 260)",
+          "oklch(91% 0.006 260)",
+          "oklch(96% 0.002 260)"
+        ]
+      },
+      "dark-ink-subtle": {
+        "role": "neutral",
+        "displayName": "Steel Subtle Ink",
+        "canonical": "#8892a4",
+        "tonalRamp": [
+          "oklch(18% 0.014 260)",
+          "oklch(30% 0.016 260)",
+          "oklch(44% 0.018 260)",
+          "oklch(58% 0.018 260)",
+          "oklch(66% 0.017 260)",
+          "oklch(80% 0.012 260)",
+          "oklch(90% 0.006 260)",
+          "oklch(96% 0.003 260)"
+        ]
+      },
+      "dark-hairline": {
+        "role": "neutral",
+        "displayName": "Obsidian Hairline",
+        "canonical": "#232833",
+        "tonalRamp": [
+          "oklch(22% 0.015 262)",
+          "oklch(28% 0.016 262)",
+          "oklch(40% 0.016 262)",
+          "oklch(54% 0.015 262)",
+          "oklch(67% 0.013 262)",
+          "oklch(80% 0.009 262)",
+          "oklch(90% 0.005 262)",
+          "oklch(96% 0.002 262)"
+        ]
+      },
+      "dark-hairline-strong": {
+        "role": "neutral",
+        "displayName": "Obsidian Strong Seam",
+        "canonical": "#32394a",
+        "tonalRamp": [
+          "oklch(24% 0.018 262)",
+          "oklch(35% 0.02 262)",
+          "oklch(47% 0.02 262)",
+          "oklch(60% 0.017 262)",
+          "oklch(72% 0.014 262)",
+          "oklch(83% 0.009 262)",
+          "oklch(91% 0.005 262)",
+          "oklch(96% 0.002 262)"
+        ]
+      },
+      "dark-critical-rose": {
+        "role": "secondary",
+        "displayName": "Dark Critical Rose",
+        "canonical": "#fb7185",
+        "tonalRamp": [
+          "oklch(22% 0.08 12)",
+          "oklch(34% 0.13 12)",
+          "oklch(47% 0.17 12)",
+          "oklch(59% 0.195 12)",
+          "oklch(71% 0.185 12)",
+          "oklch(81% 0.13 12)",
+          "oklch(90% 0.06 12)",
+          "oklch(96% 0.02 12)"
+        ]
+      },
+      "dark-warning-gold": {
+        "role": "secondary",
+        "displayName": "Dark Warning Amber",
+        "canonical": "#fbbf24",
+        "tonalRamp": [
+          "oklch(22% 0.05 82)",
+          "oklch(35% 0.085 82)",
+          "oklch(48% 0.12 82)",
+          "oklch(62% 0.15 82)",
+          "oklch(75% 0.16 82)",
+          "oklch(83% 0.165 82)",
+          "oklch(92% 0.08 85)",
+          "oklch(97% 0.025 85)"
+        ]
+      },
+      "dark-healthy-mint": {
+        "role": "secondary",
+        "displayName": "Dark Healthy Mint",
+        "canonical": "#34d399",
+        "tonalRamp": [
+          "oklch(20% 0.05 162)",
+          "oklch(33% 0.085 162)",
+          "oklch(46% 0.115 162)",
+          "oklch(59% 0.135 162)",
+          "oklch(72% 0.145 162)",
+          "oklch(78% 0.145 162)",
+          "oklch(90% 0.065 162)",
+          "oklch(96% 0.02 162)"
+        ]
+      },
+      "dark-review-teal": {
+        "role": "secondary",
+        "displayName": "Dark Review Teal",
+        "canonical": "#2dd4bf",
+        "tonalRamp": [
+          "oklch(20% 0.045 182)",
+          "oklch(33% 0.075 182)",
+          "oklch(46% 0.105 182)",
+          "oklch(59% 0.125 182)",
+          "oklch(72% 0.135 182)",
+          "oklch(80% 0.125 182)",
+          "oklch(90% 0.06 182)",
+          "oklch(96% 0.02 182)"
+        ]
+      },
+      "ground-mineral-paper": {
+        "role": "neutral",
+        "displayName": "Warm Mineral Paper",
+        "canonical": "#f2f0eb",
+        "tonalRamp": [
+          "oklch(17% 0.008 85)",
+          "oklch(29% 0.01 85)",
+          "oklch(43% 0.011 85)",
+          "oklch(57% 0.011 85)",
+          "oklch(71% 0.01 85)",
+          "oklch(84% 0.009 85)",
+          "oklch(95% 0.008 85)",
+          "oklch(98% 0.004 85)"
+        ]
+      },
+      "surface-sheet": {
+        "role": "neutral",
+        "displayName": "Work Sheet White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(28% 0 0)",
+          "oklch(42% 0 0)",
+          "oklch(56% 0 0)",
+          "oklch(70% 0 0)",
+          "oklch(84% 0 0)",
+          "oklch(94% 0 0)",
+          "oklch(100% 0 0)"
+        ]
+      },
+      "surface-recessed": {
+        "role": "neutral",
+        "displayName": "Warm Recessed Paper",
+        "canonical": "#f7f5f0",
+        "tonalRamp": [
+          "oklch(17% 0.007 85)",
+          "oklch(29% 0.009 85)",
+          "oklch(43% 0.01 85)",
+          "oklch(57% 0.01 85)",
+          "oklch(72% 0.009 85)",
+          "oklch(86% 0.008 85)",
+          "oklch(97% 0.006 85)",
+          "oklch(99% 0.002 85)"
+        ]
+      },
+      "surface-hover": {
+        "role": "neutral",
+        "displayName": "Warm Stone Hover",
+        "canonical": "#eae6dd",
+        "tonalRamp": [
+          "oklch(17% 0.01 85)",
+          "oklch(29% 0.012 85)",
+          "oklch(43% 0.013 85)",
+          "oklch(57% 0.013 85)",
+          "oklch(71% 0.012 85)",
+          "oklch(83% 0.011 85)",
+          "oklch(92% 0.01 85)",
+          "oklch(97% 0.004 85)"
+        ]
+      },
+      "header-obsidian": {
+        "role": "neutral",
+        "displayName": "Committed Obsidian Header",
+        "canonical": "#0b0d10",
+        "tonalRamp": [
+          "oklch(15% 0.008 260)",
+          "oklch(24% 0.01 260)",
+          "oklch(36% 0.012 260)",
+          "oklch(50% 0.012 260)",
+          "oklch(64% 0.01 260)",
+          "oklch(78% 0.008 260)",
+          "oklch(90% 0.005 260)",
+          "oklch(96% 0.002 260)"
+        ]
+      },
+      "header-obsidian-hover": {
+        "role": "neutral",
+        "displayName": "Command CTA Hover",
+        "canonical": "#1c2230",
+        "tonalRamp": [
+          "oklch(18% 0.015 264)",
+          "oklch(25% 0.018 264)",
+          "oklch(37% 0.018 264)",
+          "oklch(51% 0.016 264)",
+          "oklch(65% 0.013 264)",
+          "oklch(79% 0.009 264)",
+          "oklch(90% 0.005 264)",
+          "oklch(96% 0.002 264)"
+        ]
+      },
+      "header-seam": {
+        "role": "neutral",
+        "displayName": "Header Seam",
+        "canonical": "#1e232d",
+        "tonalRamp": [
+          "oklch(18% 0.015 262)",
+          "oklch(25% 0.017 262)",
+          "oklch(37% 0.017 262)",
+          "oklch(51% 0.015 262)",
+          "oklch(65% 0.012 262)",
+          "oklch(79% 0.008 262)",
+          "oklch(90% 0.004 262)",
+          "oklch(96% 0.002 262)"
+        ]
+      },
+      "header-control-bg": {
+        "role": "neutral",
+        "displayName": "Header Control Fill",
+        "canonical": "#121620",
+        "tonalRamp": [
+          "oklch(16% 0.013 264)",
+          "oklch(24% 0.015 264)",
+          "oklch(36% 0.015 264)",
+          "oklch(50% 0.014 264)",
+          "oklch(64% 0.012 264)",
+          "oklch(78% 0.008 264)",
+          "oklch(90% 0.005 264)",
+          "oklch(96% 0.002 264)"
+        ]
+      },
+      "header-control-border": {
+        "role": "neutral",
+        "displayName": "Header Control Border",
+        "canonical": "#232a3b",
+        "tonalRamp": [
+          "oklch(19% 0.016 264)",
+          "oklch(28% 0.02 264)",
+          "oklch(40% 0.02 264)",
+          "oklch(53% 0.018 264)",
+          "oklch(67% 0.014 264)",
+          "oklch(80% 0.01 264)",
+          "oklch(90% 0.005 264)",
+          "oklch(96% 0.002 264)"
+        ]
+      },
+      "header-reset-border": {
+        "role": "neutral",
+        "displayName": "Header Reset Border",
+        "canonical": "#2d3548",
+        "tonalRamp": [
+          "oklch(20% 0.018 264)",
+          "oklch(33% 0.022 264)",
+          "oklch(45% 0.022 264)",
+          "oklch(58% 0.018 264)",
+          "oklch(70% 0.014 264)",
+          "oklch(82% 0.01 264)",
+          "oklch(91% 0.005 264)",
+          "oklch(96% 0.002 264)"
+        ]
+      },
+      "header-reset-icon": {
+        "role": "neutral",
+        "displayName": "Header Reset Icon Ink",
+        "canonical": "#d1d5db",
+        "tonalRamp": [
+          "oklch(18% 0.004 260)",
+          "oklch(30% 0.005 260)",
+          "oklch(44% 0.006 260)",
+          "oklch(58% 0.006 260)",
+          "oklch(72% 0.006 260)",
+          "oklch(87% 0.006 260)",
+          "oklch(93% 0.004 260)",
+          "oklch(97% 0.002 260)"
+        ]
+      },
+      "ink-charcoal": {
+        "role": "neutral",
+        "displayName": "Carbon Charcoal Ink",
+        "canonical": "#0b0d10",
+        "tonalRamp": [
+          "oklch(15% 0.008 260)",
+          "oklch(24% 0.01 260)",
+          "oklch(36% 0.012 260)",
+          "oklch(50% 0.012 260)",
+          "oklch(64% 0.01 260)",
+          "oklch(78% 0.008 260)",
+          "oklch(90% 0.005 260)",
+          "oklch(96% 0.002 260)"
+        ]
+      },
+      "ink-slate": {
+        "role": "neutral",
+        "displayName": "Muted Graphite Ink",
+        "canonical": "#4b515c",
+        "tonalRamp": [
+          "oklch(17% 0.012 258)",
+          "oklch(29% 0.015 258)",
+          "oklch(43% 0.017 258)",
+          "oklch(56% 0.016 258)",
+          "oklch(68% 0.013 258)",
+          "oklch(81% 0.009 258)",
+          "oklch(91% 0.005 258)",
+          "oklch(96% 0.002 258)"
+        ]
+      },
+      "ink-graphite": {
+        "role": "neutral",
+        "displayName": "Subtle Slate Ink",
+        "canonical": "#575e6b",
+        "tonalRamp": [
+          "oklch(18% 0.013 258)",
+          "oklch(30% 0.016 258)",
+          "oklch(44% 0.018 258)",
+          "oklch(48% 0.017 258)",
+          "oklch(65% 0.014 258)",
+          "oklch(80% 0.01 258)",
+          "oklch(91% 0.005 258)",
+          "oklch(96% 0.002 258)"
+        ]
+      },
+      "hairline-paper": {
+        "role": "neutral",
+        "displayName": "Mineral Paper Hairline",
+        "canonical": "#d8d5cd",
+        "tonalRamp": [
+          "oklch(18% 0.008 85)",
+          "oklch(30% 0.01 85)",
+          "oklch(44% 0.011 85)",
+          "oklch(58% 0.011 85)",
+          "oklch(72% 0.011 85)",
+          "oklch(87% 0.01 85)",
+          "oklch(94% 0.007 85)",
+          "oklch(98% 0.003 85)"
+        ]
+      },
+      "hairline-perforation": {
+        "role": "neutral",
+        "displayName": "Perforation Seam Hairline",
+        "canonical": "#bfbab0",
+        "tonalRamp": [
+          "oklch(18% 0.009 85)",
+          "oklch(30% 0.011 85)",
+          "oklch(44% 0.012 85)",
+          "oklch(58% 0.012 85)",
+          "oklch(72% 0.012 85)",
+          "oklch(79% 0.012 85)",
+          "oklch(90% 0.008 85)",
+          "oklch(96% 0.003 85)"
+        ]
+      },
+      "critical-vermilion": {
+        "role": "secondary",
+        "displayName": "Critical Vermilion",
+        "canonical": "#d92d20",
+        "tonalRamp": [
+          "oklch(22% 0.09 27)",
+          "oklch(34% 0.14 27)",
+          "oklch(46% 0.18 27)",
+          "oklch(57% 0.21 27)",
+          "oklch(68% 0.18 27)",
+          "oklch(80% 0.12 27)",
+          "oklch(90% 0.055 27)",
+          "oklch(96% 0.02 27)"
+        ]
+      },
+      "warning-amber": {
+        "role": "secondary",
+        "displayName": "Warm SLA Amber",
+        "canonical": "#b45309",
+        "tonalRamp": [
+          "oklch(22% 0.06 55)",
+          "oklch(34% 0.095 55)",
+          "oklch(46% 0.13 55)",
+          "oklch(54% 0.155 55)",
+          "oklch(68% 0.145 58)",
+          "oklch(80% 0.115 62)",
+          "oklch(91% 0.055 68)",
+          "oklch(97% 0.02 72)"
+        ]
+      },
+      "healthy-emerald": {
+        "role": "secondary",
+        "displayName": "Deep Emerald",
+        "canonical": "#047857",
+        "tonalRamp": [
+          "oklch(20% 0.055 162)",
+          "oklch(32% 0.09 162)",
+          "oklch(44% 0.12 162)",
+          "oklch(51% 0.125 162)",
+          "oklch(66% 0.12 162)",
+          "oklch(79% 0.095 162)",
+          "oklch(90% 0.05 162)",
+          "oklch(96% 0.02 162)"
+        ]
+      },
+      "review-teal": {
+        "role": "secondary",
+        "displayName": "In-Review Teal",
+        "canonical": "#0d9488",
+        "tonalRamp": [
+          "oklch(20% 0.05 182)",
+          "oklch(32% 0.08 182)",
+          "oklch(44% 0.11 182)",
+          "oklch(56% 0.12 182)",
+          "oklch(68% 0.115 182)",
+          "oklch(80% 0.09 182)",
+          "oklch(90% 0.045 182)",
+          "oklch(96% 0.015 182)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "hero": {
+        "displayName": "Hero Stage Editorial Display",
+        "purpose": "Three-line HeroStage headline revealed via GPU clipPath and translateY stagger, with 4px Signal Gold underline on line 3."
+      },
+      "display": {
+        "displayName": "Masked View Heading",
+        "purpose": "Top-level view titles animated via GPU-only maskedHeadingReveal across Board, Graph, ROAM, and Telemetry."
+      },
+      "headline": {
+        "displayName": "Modal Heading",
+        "purpose": "Dialog titles inside Create Work Item, Link Dependency, and Log Enterprise ROAM Risk modals."
+      },
+      "title": {
+        "displayName": "Panel & Card Title",
+        "purpose": "Section headers, swimlane team names, audit drawer heading, and ROAM risk titles."
+      },
+      "body": {
+        "displayName": "Workspace Body",
+        "purpose": "Work item card titles, helper subtitles, table handoff notes, and audit event summaries."
+      },
+      "metric": {
+        "displayName": "Pass KPI Figure",
+        "purpose": "Animated tabular numerals inside Segmented Pass KPI strips via CountUpNumber."
+      },
+      "label": {
+        "displayName": "Pass & Matrix Micro-Label",
+        "purpose": "Uppercase JetBrains Mono segment headers, matrix corridor headers, and form field labels."
+      },
+      "mono": {
+        "displayName": "Telemetry Mono",
+        "purpose": "Item keys, story point weights, sprint date spans, UTC offsets, load ratios, and inline status selects."
+      }
+    },
+    "shadows": [
+      {
+        "name": "overlay-modal",
+        "value": "0 25px 50px -12px rgba(0, 0, 0, 0.25)",
+        "purpose": "Modal dialogs, AuditFeedDrawer, and SSE Gate Event toast over blurred dark backdrop."
+      },
+      {
+        "name": "flash-gate",
+        "value": "0 0 0 2px #FFD400",
+        "purpose": "Transient GSAP flashGateAlert highlight ring on newly moved or edited cards (decays over 0.75s)."
+      }
+    ],
+    "motion": [
+      {
+        "name": "theme-fade",
+        "value": "background-color 0.3s ease, color 0.3s ease",
+        "purpose": "Smooth light/dark theme transition on body."
+      },
+      {
+        "name": "hero-stage-reveal",
+        "value": "0.58s cubic-bezier(0.16, 1, 0.3, 1) stagger 0.08s",
+        "purpose": "GPU clip-path + y=24->0 reveal on HeroStage lines, followed by 0.48s summary/action fade and 0.65s orbital fade/scale."
+      },
+      {
+        "name": "masked-heading-reveal",
+        "value": "0.42s cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Pure GPU clipPath inset(0 0 100% 0) + y=12->0 masked reveal on SplitHeading with zero DOM splitting."
+      },
+      {
+        "name": "gpu-spotlight-orb",
+        "value": "0.28s cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "attachGpuSpotlight moves a 360x360 Signal Gold radial child orb via quickTo translate3d without repainting parent backgrounds."
+      },
+      {
+        "name": "tab-indicator-compress",
+        "value": "0.11s power2.in",
+        "purpose": "GSAP moveTabIndicator initial stretch phase across command header tabs."
+      },
+      {
+        "name": "tab-indicator-settle",
+        "value": "0.24s cubic-bezier(0.175, 0.885, 0.32, 1.275)",
+        "purpose": "GSAP back.out(1.5) settle phase snapping the 2px Signal Gold bar under the active tab."
+      },
+      {
+        "name": "panel-enter",
+        "value": "0.28s cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "GSAP power3.out GPU-only directional 18px slide when switching workspace tabs."
+      },
+      {
+        "name": "flip-glide",
+        "value": "0.32s-0.34s cubic-bezier(0.16, 1, 0.3, 1) stagger 0.01s",
+        "purpose": "GSAP Flip (simple: true) layout glide on Board filter toggles and ROAM risk filtering (0.28s); skipped on drag-and-drop."
+      },
+      {
+        "name": "magnetic-pull",
+        "value": "0.3s cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "GSAP quickTo magnetic button pull (strength 0.22, inner 0.4) + 0.28s/0.26s vertical label roll."
+      },
+      {
+        "name": "count-up",
+        "value": "0.55s-0.6s cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "GSAP animateNumericValue tween for KPI numerals with decimal-preserving rounding."
+      },
+      {
+        "name": "gate-flash",
+        "value": "0.75s power2.out",
+        "purpose": "GSAP flashGateAlert transient #FFD400 2px ring decay on moved or updated ticket cards."
+      },
+      {
+        "name": "svg-draw-and-gauge",
+        "value": "0.48s power2.out / 0.9s power3.out",
+        "purpose": "DAG solid edge draw-in (0.48s), node opacity reveal (0.28s), radial health gauge sweep (0.9s), and load bar scaleX (0.72s)."
+      },
+      {
+        "name": "drawer-slide",
+        "value": "0.36s cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "AuditFeedDrawer slide-in from right edge (xPercent 100->0) over 0.24s backdrop fade."
+      },
+      {
+        "name": "marquee-and-orbit",
+        "value": "corridorMarquee 34s linear infinite / slowOrbit 64s linear infinite",
+        "purpose": "HeroStage GPU translate3d(-50%, 0, 0) corridor ticker (pauses on hover/focus) and dashed constellation ring spin."
+      },
+      {
+        "name": "edge-flow",
+        "value": "edgeDashFlow 1s linear infinite",
+        "purpose": "Continuous dashed stroke offset animation on breached, critical-path, and blast-radius DAG/orbital paths."
+      }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" },
+      { "name": "2xl", "value": "1536px" },
+      { "name": "container-max", "value": "1560px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary CTA Button (MagneticButton)",
+      "kind": "button",
+      "refersTo": "button-primary-dark",
+      "description": "Primary view-header and Hero magnetic action button; Signal Gate Gold in dark mode and obsidian in light mode with vertical label rollover.",
+      "html": "<button type=\"button\" class=\"ds-btn-primary\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"M12 5v14\"/></svg><span>New Work Item</span></button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 6px; border: none; border-radius: 5px; background: var(--ng-signal, #ffd400); color: var(--ng-signal-ink, #0b0d10); padding: 8px 16px; font-family: 'Archivo', system-ui, sans-serif; font-size: 12px; font-weight: 600; line-height: 1.25; cursor: pointer; transition: background-color 0.15s ease, transform 0.12s ease; } .ds-btn-primary:hover { background: #f5c400; transform: translateY(-1px); } .ds-btn-primary:active { transform: translateY(1px); } .ds-btn-primary:focus-visible { outline: 2px solid var(--ng-signal, #ffd400); outline-offset: 2px; }"
+    },
+    {
+      "name": "Quick-Triage Filter Bar",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Segmented filter group on the Program Board for All Items, Blocked, and Critical Path triage with GSAP Flip transitions.",
+      "html": "<div class=\"ds-filter-group\" role=\"group\" aria-label=\"Board item filter\"><button type=\"button\" class=\"ds-filter-btn ds-filter-btn--active\">All Items</button><button type=\"button\" class=\"ds-filter-btn\">Blocked</button><button type=\"button\" class=\"ds-filter-btn\">Critical Path</button></div>",
+      "css": ".ds-filter-group { display: inline-flex; align-items: center; gap: 2px; padding: 2px; border-radius: 5px; border: 1px solid var(--ng-hairline, #232833); background: var(--ng-surface, #13161c); } .ds-filter-btn { border: none; border-radius: 4px; background: transparent; color: var(--ng-ink-muted, #9aa4b5); padding: 6px 10px; font-family: 'Archivo', system-ui, sans-serif; font-size: 12px; font-weight: 600; cursor: pointer; transition: background-color 0.15s ease, color 0.15s ease; } .ds-filter-btn:hover { color: var(--ng-ink, #f4f6fb); } .ds-filter-btn--active { background: var(--ng-signal, #ffd400); color: #090b10; } .ds-filter-btn--active:hover { color: #090b10; } .ds-filter-btn:focus-visible { outline: 2px solid var(--ng-signal, #ffd400); outline-offset: 2px; }"
+    },
+    {
+      "name": "Segmented Pass KPI Strip (SpotlightPanel)",
+      "kind": "card",
+      "refersTo": "pass-strip",
+      "description": "Perforated boarding-pass summary bar with GPU Signal Gold child-orb spotlight and dashed 1px seams.",
+      "html": "<section class=\"ds-pass-strip\" aria-label=\"Program health summary\"><div class=\"ds-pass-orb\" aria-hidden=\"true\"></div><div class=\"ds-pass-cell\"><div class=\"ds-pass-label\">Program Health</div><div class=\"ds-pass-metric\"><span class=\"ds-pass-value ds-pass-value--healthy\">82</span><span class=\"ds-pass-unit\">/100</span></div></div><div class=\"ds-pass-cell ds-pass-cell--alert\"><div class=\"ds-pass-label\">Blocked Items</div><div class=\"ds-pass-metric\"><span class=\"ds-pass-value ds-pass-value--critical\">2</span><span class=\"ds-pass-unit\">of 18 active</span></div></div><div class=\"ds-pass-cell\"><div class=\"ds-pass-label\">SLA Breaches</div><div class=\"ds-pass-metric\"><span class=\"ds-pass-value ds-pass-value--warning\">1</span><span class=\"ds-pass-unit\">+2 at risk</span></div></div><div class=\"ds-pass-cell\"><div class=\"ds-pass-label\">Critical Path</div><div class=\"ds-pass-metric\"><span class=\"ds-pass-value\">168h</span><span class=\"ds-pass-unit\">5 nodes</span></div></div></section>",
+      "css": ".ds-pass-strip { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-radius: 6px; border: 1px solid var(--ng-hairline, #232833); background: var(--ng-surface, #13161c); overflow: hidden; font-family: 'Archivo', system-ui, sans-serif; } .ds-pass-orb { pointer-events: none; position: absolute; left: 22%; top: 50%; width: 360px; height: 360px; margin-left: -180px; margin-top: -180px; background: radial-gradient(circle, var(--ng-spotlight, rgba(255, 212, 0, 0.08)) 0%, transparent 70%); } .ds-pass-cell { position: relative; padding: 16px 20px; border-right: 1px dashed var(--ng-hairline-strong, #32394a); } .ds-pass-cell:last-child { border-right: none; } .ds-pass-cell--alert { background: rgba(76, 5, 25, 0.2); } .ds-pass-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ng-ink-muted, #9aa4b5); } .ds-pass-metric { margin-top: 6px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; } .ds-pass-value { font-family: 'JetBrains Mono', monospace; font-size: 30px; font-weight: 600; line-height: 1.2; letter-spacing: -0.025em; font-variant-numeric: tabular-nums; color: var(--ng-ink, #f4f6fb); } .ds-pass-value--healthy { color: var(--ng-healthy, #34d399); } .ds-pass-value--critical { color: var(--ng-critical, #fb7185); } .ds-pass-value--warning { color: var(--ng-warning, #fbbf24); } .ds-pass-unit { font-family: 'JetBrains Mono', monospace; font-size: 12px; white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--ng-ink-muted, #9aa4b5); }"
+    },
+    {
+      "name": "Draggable Ticket Card",
+      "kind": "card",
+      "refersTo": "ticket-card",
+      "description": "Machined 5px-radius draggable sprint ticket card with opacity-80 GripVertical handle (turning #FFD400 on hover), hover lift, dashed-underline status token, and hairline owner footer.",
+      "html": "<div class=\"ds-ticket\" draggable=\"true\"><div class=\"ds-ticket-top\"><div class=\"ds-ticket-meta\"><svg class=\"ds-ticket-grip\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"9\" cy=\"12\" r=\"1\"/><circle cx=\"9\" cy=\"5\" r=\"1\"/><circle cx=\"9\" cy=\"19\" r=\"1\"/><circle cx=\"15\" cy=\"12\" r=\"1\"/><circle cx=\"15\" cy=\"5\" r=\"1\"/><circle cx=\"15\" cy=\"19\" r=\"1\"/></svg><span class=\"ds-priority-dot\"></span><span class=\"ds-ticket-key\">CORE-104</span></div><span class=\"ds-ticket-pts\">5pt</span></div><div class=\"ds-ticket-title\">Distributed Token Rotation &amp; Vault Sync</div><div class=\"ds-ticket-actions\"><span class=\"ds-status-token\">IN_PROGRESS</span><button type=\"button\" class=\"ds-blast-btn\"><svg width=\"10\" height=\"10\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"18\" r=\"3\"/><circle cx=\"6\" cy=\"6\" r=\"3\"/><circle cx=\"18\" cy=\"6\" r=\"3\"/><path d=\"M18 9v2c0 .6-.4 1-1 1H7c-.6 0-1-.4-1-1V9\"/><path d=\"M12 12v3\"/></svg>1/2</button></div><div class=\"ds-ticket-footer\"><span>Priya Nair</span><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><polyline points=\"12 6 12 12 16 14\"/></svg></div></div>",
+      "css": ".ds-ticket { max-width: 220px; border-radius: 5px; border: 1px solid rgba(50, 57, 74, 0.8); background: var(--ng-surface, #13161c); padding: 12px; font-family: 'Archivo', system-ui, sans-serif; color: var(--ng-ink, #f4f6fb); cursor: grab; transition: border-color 0.15s ease, transform 0.15s ease; } .ds-ticket:hover { border-color: var(--ng-accent, #38bdf8); transform: translateY(-1px); } .ds-ticket-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; } .ds-ticket-meta { display: flex; align-items: center; gap: 6px; } .ds-ticket-grip { margin-left: -4px; color: var(--ng-ink-muted, #9aa4b5); opacity: 0.8; transition: opacity 0.15s ease, color 0.15s ease; } .ds-ticket:hover .ds-ticket-grip { opacity: 1; color: #ffd400; } .ds-priority-dot { width: 8px; height: 8px; border-radius: 9999px; background: #fbbf24; flex-shrink: 0; } .ds-ticket-key { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums; } .ds-ticket-pts { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 500; color: var(--ng-ink-muted, #9aa4b5); font-variant-numeric: tabular-nums; } .ds-ticket-title { margin-top: 6px; font-size: 12.5px; font-weight: 500; line-height: 1.35; } .ds-ticket-actions { margin-top: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; } .ds-status-token { border-bottom: 1px dashed rgba(56, 189, 248, 0.45); background: transparent; color: var(--ng-accent, #38bdf8); padding-bottom: 1px; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; } .ds-blast-btn { display: inline-flex; align-items: center; gap: 4px; border: none; border-radius: 3px; background: transparent; color: var(--ng-ink-muted, #9aa4b5); padding: 2px 6px; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; cursor: pointer; transition: background-color 0.15s ease, color 0.15s ease; } .ds-blast-btn:hover { background: var(--ng-signal, #ffd400); color: #090b10; } .ds-blast-btn:focus-visible { outline: 2px solid var(--ng-signal, #ffd400); outline-offset: 2px; } .ds-ticket-footer { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--ng-hairline, #232833); display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: var(--ng-ink-muted, #9aa4b5); }"
+    },
+    {
+      "name": "Blocked Alert-Framed Ticket Card",
+      "kind": "card",
+      "refersTo": "ticket-card-alert",
+      "description": "Persistent crimson/rose 5px-radius draggable ticket card with solid BLOCKED chip and internal footer rule.",
+      "html": "<div class=\"ds-ticket-blocked\"><div class=\"ds-ticket-blocked-top\"><div class=\"ds-ticket-blocked-meta\"><svg class=\"ds-ticket-blocked-grip\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"9\" cy=\"12\" r=\"1\"/><circle cx=\"9\" cy=\"5\" r=\"1\"/><circle cx=\"9\" cy=\"19\" r=\"1\"/><circle cx=\"15\" cy=\"12\" r=\"1\"/><circle cx=\"15\" cy=\"5\" r=\"1\"/><circle cx=\"15\" cy=\"19\" r=\"1\"/></svg><span class=\"ds-priority-crit\"></span><span class=\"ds-ticket-blocked-key\">PAY-202</span></div><span class=\"ds-ticket-blocked-pts\">8pt</span></div><div class=\"ds-ticket-blocked-title\">EU-Central Settlement Webhook Handshake</div><div class=\"ds-ticket-blocked-actions\"><span class=\"ds-status-blocked\">BLOCKED</span></div><div class=\"ds-ticket-blocked-footer\"><span>Lukas Weber</span><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"/><path d=\"M12 9v4\"/><path d=\"M12 17h.01\"/></svg></div></div>",
+      "css": ".ds-ticket-blocked { max-width: 220px; border-radius: 5px; border: 1px solid rgba(244, 63, 94, 0.5); background: rgba(76, 5, 25, 0.35); padding: 12px; font-family: 'Archivo', system-ui, sans-serif; color: var(--ng-ink, #f4f6fb); cursor: grab; transition: border-color 0.15s ease; } .ds-ticket-blocked:hover { border-color: #f43f5e; } .ds-ticket-blocked-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; } .ds-ticket-blocked-meta { display: flex; align-items: center; gap: 6px; } .ds-ticket-blocked-grip { margin-left: -4px; color: var(--ng-ink-muted, #9aa4b5); opacity: 0.8; transition: opacity 0.15s ease, color 0.15s ease; } .ds-ticket-blocked:hover .ds-ticket-blocked-grip { opacity: 1; color: #ffd400; } .ds-priority-crit { width: 8px; height: 8px; border-radius: 9999px; background: #fb7185; } .ds-ticket-blocked-key { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums; } .ds-ticket-blocked-pts { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 500; color: var(--ng-ink-muted, #9aa4b5); } .ds-ticket-blocked-title { margin-top: 6px; font-size: 12.5px; font-weight: 500; line-height: 1.35; } .ds-ticket-blocked-actions { margin-top: 10px; display: flex; align-items: center; } .ds-status-blocked { border-radius: 3px; border: none; background: var(--ng-critical, #fb7185); color: #07080c; padding: 2px 6px; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; } .ds-ticket-blocked-footer { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--ng-hairline, #232833); display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: var(--ng-critical, #fb7185); }"
+    },
+    {
+      "name": "Command Header Navigation Tabs",
+      "kind": "nav",
+      "refersTo": "nav-tab",
+      "description": "Solid committed nocturnal header strip with NG Signal Gold monogram, view tabs, Hero toggle, bright #d1d5db Reset Demo button, and 2px GSAP sliding bar.",
+      "html": "<header class=\"ds-cmd-bar\"><div class=\"ds-brand\"><span class=\"ds-monogram\">NG</span><span class=\"ds-brand-name\">NexusGrid</span></div><nav class=\"ds-nav-tabs\" aria-label=\"Workspace Views\"><button type=\"button\" class=\"ds-nav-tab ds-nav-tab--active\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M8 7v7\"/><path d=\"M12 7v4\"/><path d=\"M16 7v9\"/></svg><span>Program Board</span><span class=\"ds-nav-badge ds-nav-badge--alert\">2</span></button><button type=\"button\" class=\"ds-nav-tab\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><line x1=\"6\" x2=\"6\" y1=\"3\" y2=\"15\"/><circle cx=\"18\" cy=\"6\" r=\"3\"/><circle cx=\"6\" cy=\"18\" r=\"3\"/><path d=\"M18 9a9 9 0 0 1-9 9\"/></svg><span>Dependency Graph</span><span class=\"ds-nav-badge\">1</span></button></nav><div class=\"ds-cmd-actions\"><button type=\"button\" class=\"ds-hero-toggle\">HERO</button><button type=\"button\" class=\"ds-reset-btn\" aria-label=\"Reset demo dataset\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/></svg></button></div></header>",
+      "css": ".ds-cmd-bar { display: flex; align-items: center; gap: 16px; background: var(--ng-header, #07090b); border-bottom: 1px solid var(--ng-header-border, #1e232d); padding: 8px 16px; color: #f3f4f6; font-family: 'Archivo', system-ui, sans-serif; } .ds-brand { display: flex; align-items: center; gap: 8px; flex-shrink: 0; } .ds-monogram { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 4px; background: var(--ng-signal, #ffd400); color: #090b10; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; } .ds-brand-name { font-size: 14px; font-weight: 700; letter-spacing: -0.02em; color: #ffffff; } .ds-nav-tabs { display: flex; align-items: center; gap: 2px; } .ds-nav-tab { position: relative; display: inline-flex; align-items: center; gap: 6px; border: none; border-radius: 4px; background: transparent; color: #8892a4; padding: 8px 10px; font-size: 12px; font-weight: 600; cursor: pointer; transition: color 0.15s ease, background-color 0.15s ease; } .ds-nav-tab:hover { color: #ffffff; background: rgba(255, 255, 255, 0.06); } .ds-nav-tab--active { color: #ffffff; } .ds-nav-tab--active::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; border-radius: 9999px; background: var(--ng-signal, #ffd400); } .ds-nav-tab:focus-visible { outline: 2px solid var(--ng-signal, #ffd400); outline-offset: 2px; } .ds-nav-badge { border-radius: 3px; background: rgba(255, 255, 255, 0.1); color: #d1d5db; padding: 2px 6px; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; line-height: 1; } .ds-nav-badge--alert { background: var(--ng-signal, #ffd400); color: #090b10; } .ds-cmd-actions { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; } .ds-hero-toggle { border-radius: 4px; border: 1px solid rgba(255, 212, 0, 0.6); background: rgba(255, 212, 0, 0.15); color: #ffd400; padding: 4px 8px; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: 0.05em; cursor: pointer; } .ds-reset-btn { display: inline-flex; align-items: center; justify-content: center; border-radius: 4px; border: 1px solid #2d3548; background: #121620; color: #d1d5db; padding: 6px; cursor: pointer; transition: border-color 0.15s ease, color 0.15s ease; } .ds-reset-btn:hover { border-color: rgba(244, 63, 94, 0.6); color: #fda4af; }"
+    },
+    {
+      "name": "Modal Form Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Upper-labeled monospace field paired with a recessed 4px-radius input and Cobalt/Electric Sky focus border.",
+      "html": "<div class=\"ds-field\"><label class=\"ds-field-label\" for=\"ds-sample-title\">Title</label><input id=\"ds-sample-title\" class=\"ds-field-input\" type=\"text\" placeholder=\"e.g., Implement OAuth2 Token Revocation Endpoint\" /></div>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 6px; max-width: 340px; font-family: 'Archivo', system-ui, sans-serif; } .ds-field-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ng-ink-muted, #9aa4b5); } .ds-field-input { width: 100%; border-radius: 4px; border: 1px solid var(--ng-hairline-strong, #32394a); background: var(--ng-surface-sub, #181c24); padding: 8px 12px; font-size: 14px; color: var(--ng-ink, #f4f6fb); outline: none; transition: border-color 0.15s ease; } .ds-field-input:focus { border-color: var(--ng-accent, #38bdf8); } .ds-field-input:focus-visible { outline: 2px solid var(--ng-signal, #ffd400); outline-offset: 2px; }"
+    },
+    {
+      "name": "Overloaded Capacity Meter",
+      "kind": "custom",
+      "refersTo": "badge-status",
+      "description": "Team saturation bar using 45-degree diagonal hazard striping when load exceeds 100%.",
+      "html": "<div class=\"ds-load-meter\"><div class=\"ds-load-row\"><span class=\"ds-load-team\">Core Platform (CORE)</span><span class=\"ds-load-val\">34/30p (113%)</span></div><div class=\"ds-load-track\"><div class=\"ds-load-fill\" style=\"width: 100%\"></div></div></div>",
+      "css": ".ds-load-meter { max-width: 320px; display: flex; flex-direction: column; gap: 6px; font-family: 'Archivo', system-ui, sans-serif; } .ds-load-row { display: flex; align-items: center; justify-content: space-between; font-size: 12px; } .ds-load-team { font-weight: 600; color: var(--ng-ink, #f4f6fb); } .ds-load-val { font-family: 'JetBrains Mono', monospace; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--ng-critical, #fb7185); } .ds-load-track { height: 8px; width: 100%; overflow: hidden; border-radius: 9999px; background: var(--ng-hairline, #232833); } .ds-load-fill { height: 100%; border-radius: 9999px; background-image: repeating-linear-gradient(-45deg, #e11d48, #e11d48 5px, #fb7185 5px, #fb7185 10px); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Live Gate Board & Pass",
+    "overview": "NexusGrid is an enterprise planning and dependency-governance workspace built around the precision of an airport gate departure board and a perforated boarding pass, rendered across a **Charcoal Obsidian** (`#0b0d10` ground, `#13161c` panels, `#181c24` recessed corridors) dark default and a **Warm Mineral Paper** (`#f2f0eb` ground, `#ffffff` sheets, `#f7f5f0` sub-surfaces) light theme. Both themes anchor beneath a solid committed nocturnal command bar (`#07090b` dark / `#0b0d10` light) over a `24px × 24px` architectural dot grid (`--ng-grid-dot`).\n\nInformation organizes along `1px` structural hairlines (`#232833` / `#d8d5cd`), dashed perforation seams (`#32394a` / `#bfbab0`), and machined `5px`-radius draggable ticket cards rather than resting drop shadows. **Signal Gate Gold** (`#ffd400`) cuts across both themes as the primary spotlight (`rgba(255, 212, 0, 0.12)` light / `0.08` dark), hero display underline accent, active sprint header top-border (`Sprint 24.3 NOW`), critical-path (`CP`) badges, sliding command-bar indicator, grip hover accent, and dark-mode `MagneticButton` CTAs—paired with **Cobalt Blue / Electric Sky** (`#1d4ed8` light / `#38bdf8` dark) for interactive telemetry links, blast-radius cascades, and hover card borders.\n\nOn the Program Board, a collapsible **`HeroStage`** opens directly with bold `38px`–`62px` GPU-masked display typography (`global release trains.` underlined in `4px` Signal Gate Gold), a concise PI summary, primary/secondary actions alongside a compact `Minimize` trigger, an interactive `400×400` Live Meridian Constellation SVG, and a seamless corridor marquee ticker—with zero redundant kicker pills or duplicated KPI strips. Every view uses GPU-only GSAP choreography (`maskedHeadingReveal`, `attachGpuSpotlight` child orbs via `translate3d`, `Flip` filter glides, `attachMagnetic`, SVG draw-in, and radial gauge sweeps) gated cleanly behind `prefersReducedMotion()` and `finePointer()`.",
+    "keyCharacteristics": [
+      "Charcoal Obsidian (`#0b0d10` / `#13161c` / `#181c24`) default dark canvas paired with Warm Mineral Paper (`#f2f0eb` / `#ffffff` / `#f7f5f0`) light sheets over a `24px` dot-grid ground.",
+      "Solid committed nocturnal command header (`#07090b` / `#0b0d10`) with a GSAP-animated `2px` Signal Gate Gold (`#ffd400`) tab underline, `Hero` stage toggle, `#d1d5db` `Reset Demo` trigger, and live SSE sync beacon.",
+      "Clean `HeroStage` pairing `38px`–`62px` display lines (`4px` `#ffd400` underline accent on line 3) with an interactive `400×400` Live Meridian Constellation SVG and GPU `corridorMarquee` ticker.",
+      "Signal Gate Gold (`#ffd400`) spotlight/accent paired with Cobalt Blue / Electric Sky (`#1d4ed8` / `#38bdf8`) and four calibrated operational statuses (`#d92d20`/`#fb7185`, `#b45309`/`#fbbf24`, `#047857`/`#34d399`, `#0d9488`/`#2dd4bf`).",
+      "Self-hosted variable `Archivo` (`400–700`) headings paired with `JetBrains Mono` (`tabular-nums`) for KPI numerals, item keys, story points, UTC offsets, and micro-labels.",
+      "GPU-only GSAP primitive layer (`maskedHeadingReveal`, `attachGpuSpotlight`, `Flip`, `attachMagnetic`, `moveTabIndicator`, `animateNumericValue`, `flashGateAlert`) with `prefers-reduced-motion` fallbacks."
+    ],
+    "rules": [
+      {
+        "name": "The Signal Gold Scarcity Rule",
+        "body": "Reserve Signal Gate Gold (`#ffd400`) exclusively for the GPU pointer spotlight, `HeroStage` headline underline, brand monogram, active `Sprint 24.3 NOW` `2px` top-border rule, `NOW`/`CP`/`SLA` pills, active dark-mode CTAs, focus rings, and transient gate-update highlights—never use it as a large container background.",
+        "section": "colors"
+      },
+      {
+        "name": "The Persistent Gate Alert Rule",
+        "body": "Blocked tickets and breached SLAs retain continuous crimson/rose surface tints and borders at rest; Signal Gold flashes are strictly transient (`0.75s`) to announce a live move or state change.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Telemetry Rule",
+        "body": "Every KPI metric, key, story point, percentage, hour readout, date, and uppercase micro-label uses `JetBrains Mono` with `tabular-nums` so numbers never shift width during `CountUpNumber` animations or SSE sync updates.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat-By-Default Rule",
+        "body": "Workspace containers, pass strips, and ticket cards are completely flat at rest; heavy shadows appear only on floating modal/drawer/toast overlays or transient `0.75s` Signal Gold gate-update flashes.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Machined Ticket Radius Rule",
+        "body": "Keep all interactive controls and sheet containers within `3px`–`6px` radii; reserve `full` pill geometry strictly for `<=12px` status dots, progress tracks, and `2px` indicator bars.",
+        "section": "shapes"
+      },
+      {
+        "name": "The Draggable Ticket Card Rule",
+        "body": "Desktop sprint items are `5px`-radius bordered ticket cards with `opacity-80` `GripVertical` drag affordances (turning `#FFD400` on hover), hover elevation (`-1px` / `--ng-accent`), and optimistic drop + `0.75s` `flashGateAlert` confirmation; reserve rose and Signal Gold card fills strictly for `BLOCKED`, `Critical Path`, and live gate-change alerts.",
+        "section": "components"
+      }
+    ],
+    "dos": [
+      "Do anchor every view beneath the solid committed nocturnal command bar (`#07090b` / `#0b0d10`) and resolve all surfaces, inks, and hairlines through `--ng-*` CSS custom properties across Charcoal Obsidian (`#0b0d10`) and Warm Mineral Paper (`#f2f0eb`) themes.",
+      "Do separate summary KPIs with dashed `.pass-seam` lines inside a single `6px`-radius `SpotlightPanel` pass strip instead of rendering disconnected floating stat cards.",
+      "Do use `JetBrains Mono` with `tabular-nums` (`.font-mono-tabular`) on every KPI figure, item key, story point, percentage, date range, UTC offset, and uppercase `10px`–`11px` label.",
+      "Do mark the active sprint header (`Sprint 24.3 NOW`) with `border-t-2 border-t-[#FFD400]` and render desktop board items as `5px`-radius draggable ticket cards with `opacity-80` `GripVertical` handles, reserving rose and Signal Gold surface fills for `BLOCKED`, `Critical Path`, and live gate-change alerts.",
+      "Do keep resting panels flat (`box-shadow: none`) and use GPU-only `maskedHeadingReveal` (`clipPath` + `translateY`) and `attachGpuSpotlight` (`360px` Signal Gold child orb via `translate3d`) instead of DOM character splitting or parent background repainting.",
+      "Do guard every GSAP entrance, `Flip`, magnetic pointer effect, counter, and CSS animation with `prefersReducedMotion()`, `finePointer()`, and `@media (prefers-reduced-motion: reduce)`."
+    ],
+    "donts": [
+      "Don't add redundant kicker pills or duplicate mini KPI strips inside `HeroStage`; let the `38px`–`62px` headline, `4px` Signal Gold underline, and live orbital constellation carry the opening beat.",
+      "Don't run GSAP `Flip` during native HTML5 drag-and-drop or mutate `transform` directly on SVG `<g>` elements that already carry layout `translate(x, y)` attributes.",
+      "Don't use Signal Gate Gold (`#ffd400`) as a full card, modal, or page background; keep it scarce so the `HeroStage` underline, `Sprint 24.3` top border, `NOW`/`CP` pills, focus rings, and `0.75s` gate flashes command immediate attention.",
+      "Don't apply soft SaaS corner radii (`12px`–`24px`) or resting drop shadows to cards, tables, or swimlane containers; stay within the `3px`–`6px` machined ticket scale.",
+      "Don't replace Lucide SVG icons with emoji/glyph icons or substitute system display faces for `Archivo` and `JetBrains Mono`.",
+      "Don't introduce un-tokenized accent hues or stale literal hexes (such as one-off indigo badges or `#0284c7`/`#e11d48`/`#eab308` literals where `--ng-*` tokens belong) on new surfaces; resolve all surface, ink, hairline, and status colors through `--ng-*` tokens."
+    ]
+  }
+}
